@@ -1,0 +1,27 @@
+{
+  "name": "orivon-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android (Capacitor) wrapper for the Orivon web app. The web app lives in ../public.",
+  "scripts": {
+    "prepare:www": "node scripts/prepare-www.js",
+    "sync": "npm run prepare:www && cap sync android",
+    "assets": "capacitor-assets generate --android",
+    "open": "cap open android",
+    "build:debug": "npm run sync && cd android && ./gradlew assembleDebug",
+    "build:release": "npm run sync && cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/browser": "^8.0.0",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "@capacitor/splash-screen": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.6.3"
+  }
+}
